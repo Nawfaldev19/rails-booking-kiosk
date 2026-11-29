@@ -6,7 +6,7 @@
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     networks: [booking_kiosk]
     environment:
       POSTGRES_USER: booking_kiosk
