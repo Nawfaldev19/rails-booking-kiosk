@@ -5,7 +5,7 @@
 
 Machine booking for community makerspaces: members hold slots that cannot collide, staff run a front-desk kiosk, and each space keeps its data to itself. Built to show how to make double booking and cross-tenant leaks impossible in the database, not just in application code.
 
-**Live demo:** TODO: add the member app and kiosk URLs after deploying (steps in [DEPLOY.md](DEPLOY.md)). Until then, `docker compose up` runs it locally.
+**Run it:** `docker compose up` starts the member app and the kiosk locally. Deploy steps are in [DEPLOY.md](DEPLOY.md).
 
 ![The member app's booking page: a slot held with its countdown, the member's own bookings filled in, and slots other people booked struck through](docs/assets/screenshot-member.png)
 
