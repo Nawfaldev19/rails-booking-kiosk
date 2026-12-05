@@ -1,16 +1,11 @@
-# Render Blueprint: a free Rails API, a free Postgres database and two free static sites
-# (the member app and the front-desk kiosk). Steps are in DEPLOY.md. Nothing here is
-# deployed until you connect the repo on Render.
+# Render Blueprint: a free Rails API and two free static sites (the member app and the
+# front-desk kiosk). The database is a free Neon Postgres; paste its connection string
+# when Render asks for DATABASE_URL. Steps are in DEPLOY.md. Nothing here is deployed
+# until you connect the repo on Render.
 #
 # The apps expect /graphql on their own origin (the session cookie stays first-party),
 # which Vite's proxy provides in development. Here each static site rewrites /graphql
 # to the API instead.
-databases:
-  - name: booking-kiosk-db
-    plan: free
-    databaseName: booking_kiosk_production
-    user: booking_kiosk
-
 services:
   - type: web
     name: booking-kiosk-api
@@ -29,10 +24,9 @@ services:
         value: production
       - key: RUBY_VERSION
         value: 3.4.11
+      # Neon connection string (direct, not pooled), e.g. postgresql://...neon.tech/booking_kiosk?sslmode=require
       - key: DATABASE_URL
-        fromDatabase:
-          name: booking-kiosk-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY_BASE
         generateValue: true
       # Invitation mail is written to tmp/mails instead of sent (no SMTP server on the free demo).
